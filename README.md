@@ -48,17 +48,7 @@ Expected output: `8`.
 
 ## Architecture diagram
 ```mermaid
-```mermaid
 flowchart LR
-    PC[4-bit Program Counter] --> IM[16x8 Instruction Memory]
-    IM --> CU[Control Unit]
-    CU --> RF[4x4 Register File]
-    RF --> ALU[4-bit ALU]
-    ACC[4-bit Accumulator] --> ALU
-    ALU --> ACC
-    CU --> DM[16x4 Data Memory]
-    ACC --> OUT[4-bit Output Port]
-```
   PC[4-bit PC] --> IM[16x8 Instruction Memory]
   IM --> CU[Control Unit]
   CU --> RF[4x4 Register File]
