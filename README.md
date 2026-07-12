@@ -46,17 +46,18 @@ HLT
 ```
 Expected output: `8`.
 
-## Architecture diagram
+## Architecture Diagram
+
 ```mermaid
 flowchart LR
-  PC[4-bit PC] --> IM[16x8 Instruction Memory]
-  IM --> CU[Control Unit]
-  CU --> RF[4x4 Register File]
-  RF --> ALU[4-bit ALU]
-  ACC[Accumulator] --> ALU
-  ALU --> ACC
-  CU --> DM[16x4 Data Memory]
-  ACC --> OUT[4-bit Output Port]
+    PC[4-bit Program Counter] --> IM[16x8 Instruction Memory]
+    IM --> CU[Control Unit]
+    CU --> RF[4x4 Register File]
+    RF --> ALU[4-bit ALU]
+    ACC[4-bit Accumulator] --> ALU
+    ALU --> ACC
+    CU --> DM[16x4 Data Memory]
+    ACC --> OUT[4-bit Output Port]
 ```
 
 ## Simulation with Icarus Verilog
@@ -97,7 +98,36 @@ The expected and verified output is:
 ## Implementation Note
 
 This project was completed as an RTL design and functional simulation. Physical FPGA implementation is proposed as future work because FPGA hardware was unavailable.
+## Simulation Results
 
+The processor was functionally verified using a self-checking Verilog testbench with Icarus Verilog on EDA Playground.
+
+The demonstration program performs:
+
+1. Load the value 5
+2. Store it in register R0
+3. Load the value 3
+4. Store it in register R1
+5. Move R0 into the accumulator
+6. Add R1
+7. Send the result to the output port
+8. Halt execution
+
+The verified output is:
+
+`5 + 3 = 8`
+
+### Console Output
+
+![Processor Console Result](docs/images/processor_console_pass.png)
+
+### Simulation Waveform
+
+![Processor Simulation Waveform](docs/images/processor_waveform.png)
+
+## Implementation Note
+
+This project was completed as an RTL design and functional simulation. Physical FPGA implementation is proposed as future work because FPGA hardware was unavailable.
 ## Learning outcomes
 - Custom instruction-set design
 - Datapath and control integration
