@@ -119,7 +119,7 @@ The verified output is:
 
 ### Console Output
 
-![Processor Console Result](docs/images/processor_console_pass.png)
+![Processor Console Result](docs/images/4 bit processor _console_pass.png)
 
 ### Simulation Waveform
 
